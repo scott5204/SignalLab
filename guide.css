@@ -1,0 +1,70 @@
+html{scroll-behavior:auto}
+.manual{display:grid;grid-template-columns:222px minmax(0,1fr);gap:6%;padding:38px 0 90px}
+aside{position:sticky;top:16px;align-self:start;max-height:95vh;overflow:auto}
+.guidehead,.search,.caption,.gain,.read{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guidehead strong{font-size:21px}
+.manual small,.entry em,.next,.caption button{color:var(--rust);font-weight:600}
+.search,#jump{border:1px solid #9ea99c;border-radius:5px;padding:9px;background:#fffaf0;width:100%;margin:15px 0;font:inherit;font-size:14px;color:inherit}
+.search:focus-within{outline:2px solid var(--rust)}
+.search input{outline:none;background:none;border:0;min-width:0;width:100%;font:inherit;color:inherit}
+#jump{display:none}
+#toc{flex-direction:column;align-items:stretch;gap:2px}
+#toc a{padding:8px 14px;border-radius:4px;font-size:15px}
+#toc a:is(:nth-child(3),:nth-child(8),:last-child){margin-top:9px}
+#toc a:hover,.found,.result:hover{background:#eee6d5}
+#toc a.active{background:var(--ink);color:white}
+.manual h1{line-height:1.25;font-family:inherit;font-size:clamp(28px,3vw,38px);font-weight:700;letter-spacing:0;margin:0 0 14px;text-align:left}
+.manual h2{font-size:19px;margin:0 0 6px;letter-spacing:0}
+.manual p{margin:0;max-width:none;font-size:16px;line-height:1.85;text-align:left;color:#39544a}
+.entry,.result,details{padding:22px 0;display:block;border-bottom:1px solid var(--line)}
+.entry{display:flex;gap:20px;align-items:flex-start}
+.entry em{font:600 17px/1.6 var(--mono)}
+.setup{margin-top:8px!important;color:#7b431e!important}
+.result small{margin-right:18px}
+summary{cursor:pointer;font-weight:bold}
+details[open] summary{margin-bottom:12px}
+.next{display:block;margin-top:30px;text-align:right}
+.wave,.bench{background-color:#113b32;color:#9fe6ce;background-image:linear-gradient(#d4e9ca16 1px,transparent 1px),linear-gradient(90deg,#d4e9ca16 1px,transparent 1px);background-size:24px 24px;border-radius:7px}
+.wave{flex:0 0 164px;padding:7px;color:#ffda91}
+.manual svg:not(.search svg){width:100%;height:auto;display:block}
+.manual text{stroke:none;fill:currentColor;font:12px var(--mono);text-anchor:middle}
+.bench{padding:18px 5%;margin-top:22px}
+.wire{max-width:570px;margin:0 auto 14px}
+.wire text{font:bold 19px sans-serif}
+.wire circle{fill:currentColor}
+.gold,#out{color:#ffd48b;stroke:currentColor}
+.trace{border:1px solid #acd3ba66;background:linear-gradient(#cee6c83b 1px,transparent 1px),linear-gradient(90deg,#cee6c83b 1px,transparent 1px),#112f29;background-size:10% 12.5%}
+.manual .trace svg{height:clamp(130px,16vw,214px)}
+.trace polyline{vector-effect:non-scaling-stroke;stroke-width:2.2}
+.read{font:15px var(--mono);padding-top:14px}
+.gain{padding:14px 0;border-bottom:1px solid var(--line)}
+.gain input[type=range]{position:static;width:40%;height:26px;opacity:1;accent-color:var(--rust);flex:1}
+.gain b{font:600 16px var(--mono);width:78px;text-align:right}
+.photo{position:relative;margin:22px 0 0}
+.photo img{width:100%;display:block;border:1px solid var(--line);border-radius:6px}
+.photo button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;height:30px;width:30px;background:var(--rust);color:white;font:bold 15px var(--mono);border:2px solid white;box-shadow:0 1px 6px #0006}
+.photo button[aria-pressed=true]{background:var(--ink);box-shadow:0 0 0 4px #ffb44b}
+.caption{padding:16px;background:#ede7d6;font-size:15px;align-items:flex-start}
+.caption button{white-space:nowrap}
+@media(max-width:860px){
+.manual{display:block;padding-top:16px}
+aside{position:static;display:grid;grid-template-columns:1fr auto;gap:8px;overflow:visible;margin-bottom:25px}
+.guidehead{grid-column:1/-1}
+#jump,.search{margin:0;min-width:0}
+#jump{display:block;width:124px}
+#toc{display:none}
+.wave{flex-basis:116px}
+}
+@media(max-width:600px){
+header.wrap{font-size:13px;gap:10px}
+header .brand{font-size:19px}
+header .brand img{display:none}
+.manual p{font-size:15px}
+.entry{gap:10px}
+.entry:has(.wave){display:block}
+.wave{float:right;width:102px;margin:0 0 8px 12px}
+.read{font-size:12px}
+.caption{display:grid;gap:6px;padding:12px}
+.caption button{text-align:right}
+.photo button{width:24px;height:24px;font-size:13px}
+}
