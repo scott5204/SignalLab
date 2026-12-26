@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignalLab · 信号链仿真实验室</title>
+<meta name="description" content="Windows 上的模拟、射频与通信信号链仿真工具。拖放模块，连接示波器、频谱仪和波特图仪。">
+<meta name="theme-color" content="#f7f3e9"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css"><script defer src="lab.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</svg>
+<header class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">SignalLab</a>
+<nav><a href="#demo">波形演示</a><a href="#lab">工作台</a><a href="#start">快速开始</a></nav>
+<a class="git" href="https://github.com/scott5204/SignalLab">GitHub <svg><use href="#arrow"/></svg></a>
+</header>
+<main>
+<section id="demo" class="wrap hero">
+<div class="intro">
+<div class="eyebrow"><span></span>WINDOWS x64 <b>/</b> v0.5.1</div>
+<h1>Signal<i>Lab</i></h1>
+<h2>信号链仿真实验室</h2>
+<p>在画板上连接信号源、滤波器和调制模块。<br>用虚拟仪器查看每一级的波形与频谱。</p>
+<div class="actions"><a href="https://github.com/scott5204/SignalLab/releases/download/v0.5.1/SignalLab-0.5.1-Windows-x64.zip" class="primary"><svg><use href="#down"/></svg>下载 Windows 版</a>
+<a href="#lab" class="secondary">查看工作台 <span>↓</span></a></div>
+<div class="fine">ZIP · 30.8 MB <b>/</b> 解压即用</div>
+</div>
+<div class="instrument" aria-label="交互式波形演示">
+<div class="metal"><i></i><strong>SL<span>–</span>01</strong><span>OSCILLOSCOPE</span><em></em><button id="pause" aria-label="暂停波形"><b></b><span>RUN</span><svg viewBox="0 0 18 18"><path d="M6 4v10m6-10v10"/></svg></button><i></i></div>
+<div class="rim">
+<div class="screen">
+<canvas id="scope" aria-label="调制波形随时间变化"></canvas>
+<div class="hud"><span>CH1 &nbsp; 0.5 V/div</span><span>100 μs/div</span></div>
+<div class="hud bottom"><span id="modeName">AM</span><span>1 ms</span></div>
+</div></div>
+<div class="panel">
+<div class="modes" role="group" aria-label="调制方式"><button data-type="0" aria-pressed="true">AM</button><button data-type="1" aria-pressed="false">FM</button><button data-type="2" aria-pressed="false">混频</button></div>
+<label class="knob"><span class="dial"><input type="range" id="freq" min="8" max="64" value="36" aria-label="载频，千赫"></span><span>载频<output for="freq">36 kHz</output></span></label>
+<label class="knob"><span class="dial"><input type="range" id="amount" min="0" max="100" value="72" aria-label="调制度"></span><span><span id="param">调制度</span><output for="amount">72%</output></span></label>
+</div></div>
+</section>
+<section class="showcase" id="lab"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">01 <b>/</b> WORKBENCH</div><h2>仿真工作台</h2></div>
+<div class="tabs" role="group" aria-label="软件截图"><button aria-pressed="true">信号链</button><button aria-pressed="false">透视</button><button aria-pressed="false">示波器</button><button aria-pressed="false">频谱仪</button><button aria-pressed="false">波特图仪</button></div></div>
+<p id="caption" aria-live="polite">四路调幅收发 · 35 个模块，8.192 MSa/s，每帧 32,768 点。</p>
+<button id="shot" aria-label="放大查看软件截图"><img src="assets/board.png" alt="SignalLab 四路调幅收发完整信号链"><span><svg><use href="#expand"/></svg></span></button>
+</div></section>
+<section id="start" class="wrap">
+<div class="eyebrow">02 <b>/</b> QUICK START</div>
+<h2>运行第一个实验</h2>
+<ol><li><strong>启动软件</strong><p>解压 Windows 运行包，打开 <code>app/SignalLab.exe</code>。</p></li>
+<li><strong>载入四路调幅示例</strong><p>在「示例」中选择「四路调幅收发 · 性能测试」，画板自动开始连续仿真。</p></li>
+<li><strong>双击仪器</strong><p>用 M17 查看四路载波。打开 M34 和 M35，对比解调后的波形。</p></li></ol>
+<div class="actions"><a class="primary" href="https://github.com/scott5204/SignalLab/releases/download/v0.5.1/SignalLab-0.5.1-Windows-x64.zip"><svg><use href="#down"/></svg>下载 v0.5.1</a><a class="secondary" href="https://github.com/scott5204/SignalLab/releases">版本记录 <svg><use href="#arrow"/></svg></a></div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="28" height="28">SignalLab</a><a href="https://github.com/scott5204/SignalLab/issues">问题反馈 <svg><use href="#arrow"/></svg></a><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="viewer"><button id="close" aria-label="关闭大图">×</button><img alt=""></dialog>
+</body></html>
