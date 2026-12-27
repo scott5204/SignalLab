@@ -93,7 +93,7 @@ modes.forEach((b,i)=>b.onclick=()=>{
 adjust();resize();sync();
 const shots=[
   ['op-amp-bandwidth',$('#caption').textContent],
-  ['filter-sheet','滤波器的 P1、P2 对应外层输入和输出。可用 Better 重新设计，也可手工修改电路。'],
+  ['filter-sheet','滤波器的 P1、P2 对应外层输入和输出。可用 BetterFilterSolution 重新设计，也可手工修改电路。'],
   ['peak-scope','双通道示波器。可调时基、垂直档位、触发和测量平均窗口。'],
   ['spectrum','频谱仪。可设置起止频率、RBW、VBW，用峰值标记定位谱线。'],
   ['op-amp-bode','金色为增益，绿色为相位。图上方显示 −3 dB 带宽。']
