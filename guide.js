@@ -58,7 +58,7 @@ $('#jump').onchange=e=>{search.value='';location.hash=e.target.value;render()};
 function render(){
  const [key,index]=location.hash.slice(1).split('/');
  current=keys.includes(key)?key:'start';
- const [title,intro,rows,asset,coords]=chapters[current],next=keys[keys.indexOf(current)+1];
+ const [title,intro,rows,asset,coords,detail]=chapters[current],next=keys[keys.indexOf(current)+1];
  const q=search.value.trim().toLowerCase();
  $('#jump').value=current;
  document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',!q&&a.hash==='#'+current));
@@ -74,7 +74,8 @@ function render(){
   if(current==='faq')return '<details><summary>'+name+'</summary><p>'+desc+'</p></details>';
   const art=id?'<div class="wave">'+graph(id)+'</div>':'<em>'+String(i+1).padStart(2,'0')+'</em>';
   return '<div class="entry">'+art+'<div><h2>'+name+'</h2><p>'+desc+'</p>'+(setup?'<p class="setup">'+setup+'</p>':'')+'</div></div>';
- }).join('')+'<a class="next" href="#'+(next||'start')+'">'+(next?'下一节　'+chapters[next][0]:'回到第一节')+' →</a>';
+ }).join('')+(detail?'<figure class="related"><button aria-label="放大'+detail[1]+'"><img loading="lazy" src="assets/'+detail[0]+'.png" alt="'+detail[1]+'"></button><figcaption>'+detail[1]+'</figcaption></figure>':'')+
+ '<a class="next" href="#'+(next||'start')+'">'+(next?'下一节　'+chapters[next][0]:'回到第一节')+' →</a>';
  if(current==='start'){
   const gain=$('.gain input');
   gain.oninput=()=>{
@@ -92,19 +93,21 @@ function render(){
    $('.caption span').textContent=(i+1)+' · '+rows[i][0]+'　'+rows[i][1];
   });
   (pins[Number(index)] || pins[0]).click();
-  $('#large').onclick=()=>{
-   $('#viewer img').src=$('.photo img').src;
-   $('#viewer img').alt=title;
-   $('#viewer').classList.remove('zoom');
-   $('#viewer').showModal();
-  };
+  $('#large').onclick=()=>showPhoto($('.photo img'));
  }
+ if(detail)$('figure.related button').onclick=()=>showPhoto($('figure.related img'));
  const target=document.querySelectorAll('#page .entry,#page details')[Number(index)];
  if(target){
   target.open=true;
   target.classList.add('found');
   target.scrollIntoView({block:'center',behavior:'instant'});
  }
+}
+function showPhoto(img){
+ $('#viewer img').src=img.src;
+ $('#viewer img').alt=img.alt;
+ $('#viewer').classList.remove('zoom');
+ $('#viewer').showModal();
 }
 $('#viewer img').onclick=()=>$('#viewer').classList.toggle('zoom');
 $('#close').onclick=()=>$('#viewer').close();

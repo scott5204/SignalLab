@@ -60,15 +60,18 @@ input[type=range]{position:absolute;inset:-8px;opacity:0;cursor:ew-resize;touch-
 .tabs button{font-size:15px;color:#d1e0d5;padding:9px 18px;border-radius:6px}
 .tabs button:hover{background:#31544a}.tabs button[aria-pressed=true]{background:#f2cf91;color:#123a32;font-weight:600}
 #caption{margin:21px 0 28px;color:#c4d6c9}
-#shot{display:block;position:relative;width:100%;aspect-ratio:1.75;cursor:zoom-in;border-radius:10px;overflow:hidden;background:#0b2d26}
+#shot{display:block;position:relative;width:100%;aspect-ratio:1.53;max-height:740px;cursor:zoom-in;border-radius:10px;overflow:hidden;background:#0b2d26}
 #shot img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 #shot span,#close{position:absolute;right:14px;top:14px;padding:12px;line-height:1;border-radius:50%;background:#123a32e6;color:white;box-shadow:0 1px 5px #0004}
 #shot span{top:auto;bottom:15px}#shot:hover span{background:#b54b20}
 #start{padding:85px 0}
-ol{list-style:none;padding:0;margin:36px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
-li{border-top:1px solid var(--line);padding-top:19px;counter-increment:step}
-li:before{content:"0" counter(step);color:var(--rust);font:600 16px var(--mono);margin-right:14px}
-li strong{font-size:19px}li p{margin-top:12px}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:30px 0}
+.examples a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fffbf2}
+.examples a:hover{border-color:var(--rust)}
+.examples img{width:100%;display:block;aspect-ratio:1.48;object-fit:contain;background:#ece3cf}
+.examples strong{display:block;padding:16px 18px 0;font-size:19px}
+.examples p{padding:0 18px 16px;margin:7px 0 0}
+@media(max-width:620px){.examples{grid-template-columns:1fr;gap:14px}}
 footer{border-top:1px solid var(--line);height:90px;gap:25px}footer .brand{font-size:22px}
 dialog{border:0;max-width:100vw;max-height:100dvh;background:transparent;padding:0}
 dialog::backdrop{background:#031a16e8}dialog img{display:block;max-width:96vw;max-height:94dvh;cursor:zoom-in}

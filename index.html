@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SignalLab · 信号链仿真实验室</title>
-<meta name="description" content="Windows 上的模拟、射频与通信信号链仿真工具。拖放模块，连接示波器、频谱仪和波特图仪。">
+<meta name="description" content="Windows 信号链与电路仿真。搭建滤波、调制、二极管和运放电路，用虚拟仪器测量。">
 <meta name="theme-color" content="#f7f3e9"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css"><script defer src="lab.js"></script>
 </head>
@@ -14,19 +14,19 @@
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 </svg>
 <header class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">SignalLab</a>
-<nav><a href="#demo">波形演示</a><a href="#lab">工作台</a><a href="#start">快速开始</a></nav>
+<nav><a href="#demo">波形演示</a><a href="#lab">工作台</a><a href="#start">示例</a></nav>
 <a class="guide-link" href="guide.html">图解教程</a><a class="git" href="https://github.com/scott5204/SignalLab">GitHub <svg><use href="#arrow"/></svg></a>
 </header>
 <main>
 <section id="demo" class="wrap hero">
 <div class="intro">
-<div class="eyebrow"><span></span>WINDOWS x64 <b>/</b> v0.5.1</div>
+<div class="eyebrow"><span></span>Windows x64 <b>/</b> v0.11.2</div>
 <h1>Signal<i>Lab</i></h1>
-<h2>信号链仿真实验室</h2>
-<p>在画板上连接信号源、滤波器和调制模块。<br>用虚拟仪器查看每一级的波形与频谱。</p>
-<div class="actions"><a href="https://github.com/scott5204/SignalLab/releases/download/v0.5.1/SignalLab-0.5.1-Windows-x64.zip" class="primary"><svg><use href="#down"/></svg>下载 Windows 版</a>
-<a href="#lab" class="secondary">查看工作台 <span>↓</span></a></div>
-<div class="fine">ZIP · 30.8 MB <b>/</b> 解压即用</div>
+<h2>信号链与电路仿真</h2>
+<p>在同一画板上搭建滤波、调制和模拟电路。用示波器看波形，用频谱仪看杂散，用波特图测带宽。</p>
+<div class="actions"><a href="https://github.com/scott5204/SignalLab/releases/download/v0.11.2/SignalLab-0.11.2-Windows-x64.zip" class="primary"><svg><use href="#down"/></svg>下载 Windows 版</a>
+<a href="guide.html" class="secondary">图解教程 <span>↗</span></a></div>
+<div class="fine">解压后打开 <code>app/SignalLab.exe</code></div>
 </div>
 <div class="instrument" aria-label="交互式波形演示">
 <div class="metal"><i></i><strong>SL<span>–</span>01</strong><span>OSCILLOSCOPE</span><em></em><button id="pause" aria-label="暂停波形"><b></b><span>RUN</span><svg viewBox="0 0 18 18"><path d="M6 4v10m6-10v10"/></svg></button><i></i></div>
@@ -43,18 +43,18 @@
 </div></div>
 </section>
 <section class="showcase" id="lab"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">01 <b>/</b> WORKBENCH</div><h2>仿真工作台</h2></div>
-<div class="tabs" role="group" aria-label="软件截图"><button aria-pressed="true">信号链</button><button aria-pressed="false">透视</button><button aria-pressed="false">示波器</button><button aria-pressed="false">频谱仪</button><button aria-pressed="false">波特图仪</button></div></div>
-<p id="caption" aria-live="polite">四路调幅收发 · 35 个模块，8.192 MSa/s，每帧 32,768 点。</p>
-<button id="shot" aria-label="放大查看软件截图"><img src="assets/board.png" alt="SignalLab 四路调幅收发完整信号链"><span><svg><use href="#expand"/></svg></span></button>
+<div class="section-head"><h2>仿真工作台</h2>
+<div class="tabs" role="group" aria-label="软件截图"><button aria-pressed="true">主画板</button><button aria-pressed="false">滤波器内层</button><button aria-pressed="false">示波器</button><button aria-pressed="false">频谱仪</button><button aria-pressed="false">波特图仪</button></div></div>
+<p id="caption" aria-live="polite">运放、反馈电阻和波特图仪接在同一张画板上。</p>
+<button id="shot" aria-label="放大查看软件截图"><img src="assets/op-amp-bandwidth.png" alt="运放闭环带宽测量电路" width="1160" height="800"><span><svg><use href="#expand"/></svg></span></button>
 </div></section>
 <section id="start" class="wrap">
-<div class="eyebrow">02 <b>/</b> QUICK START</div>
-<h2>运行第一个实验</h2>
-<ol><li><strong>启动软件</strong><p>解压 Windows 运行包，打开 <code>app/SignalLab.exe</code>。</p></li>
-<li><strong>载入四路调幅示例</strong><p>在「示例」中选择「四路调幅收发 · 性能测试」，画板自动开始连续仿真。</p></li>
-<li><strong>双击仪器</strong><p>用 M17 查看四路载波。打开 M34 和 M35，对比解调后的波形。</p></li></ol>
-<div class="actions"><a class="primary" href="https://github.com/scott5204/SignalLab/releases/download/v0.5.1/SignalLab-0.5.1-Windows-x64.zip"><svg><use href="#down"/></svg>下载 v0.5.1</a><a class="secondary" href="https://github.com/scott5204/SignalLab/releases">版本记录 <svg><use href="#arrow"/></svg></a></div>
+<h2>两个内置示例</h2>
+<div class="examples">
+  <a href="guide.html#detector"><img src="assets/peak-detector.png" alt="二极管和并联 RC 峰值检波电路" loading="lazy"><strong>峰值检波器</strong><p>双击示波器，比较输入正弦波与电容两端的电压。</p></a>
+  <a href="guide.html#bode"><img src="assets/op-amp-bode.png" alt="波特图显示约 1 MHz 的运放闭环带宽" loading="lazy"><strong>运放带宽 · 波特图</strong><p>双击波特图仪，读取约 20 dB 的低频增益和 1 MHz 的 −3 dB 带宽。</p></a>
+</div>
+<div class="actions"><a class="secondary" href="guide.html#start">从接线开始 <span>↗</span></a><a class="secondary" href="https://github.com/scott5204/SignalLab/releases">版本记录 <svg><use href="#arrow"/></svg></a></div>
 </section>
 </main>
 <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="28" height="28">SignalLab</a><a href="https://github.com/scott5204/SignalLab/issues">问题反馈 <svg><use href="#arrow"/></svg></a><a href="#top">回到顶部 ↑</a></footer>

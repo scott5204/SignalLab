@@ -10,7 +10,7 @@ aside{position:sticky;top:16px;align-self:start;max-height:95vh;overflow:auto}
 #jump{display:none}
 #toc{flex-direction:column;align-items:stretch;gap:2px}
 #toc a{padding:8px 14px;border-radius:4px;font-size:15px}
-#toc a:is(:nth-child(3),:nth-child(8),:last-child){margin-top:9px}
+#toc a:is([href="#sources"],[href="#scope"],[href="#faq"]){margin-top:9px}
 #toc a:hover,.found,.result:hover{background:#eee6d5}
 #toc a.active{background:var(--ink);color:white}
 .manual h1{line-height:1.25;font-family:inherit;font-size:clamp(28px,3vw,38px);font-weight:700;letter-spacing:0;margin:0 0 14px;text-align:left}
@@ -46,6 +46,10 @@ details[open] summary{margin-bottom:12px}
 .photo button[aria-pressed=true]{background:var(--ink);box-shadow:0 0 0 4px #ffb44b}
 .caption{padding:16px;background:#ede7d6;font-size:15px;align-items:flex-start}
 .caption button{white-space:nowrap}
+.related{margin:24px 0 0}
+.related button{display:block;padding:0;cursor:zoom-in}
+.related img{display:block;max-width:100%;border:1px solid var(--line);border-radius:6px}
+.related figcaption{margin-top:8px;color:#39544a;font-size:14px}
 @media(max-width:860px){
 .manual{display:block;padding-top:16px}
 aside{position:static;display:grid;grid-template-columns:1fr auto;gap:8px;overflow:visible;margin-bottom:25px}

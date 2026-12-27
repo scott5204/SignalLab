@@ -92,11 +92,11 @@ modes.forEach((b,i)=>b.onclick=()=>{
 });
 adjust();resize();sync();
 const shots=[
-  ['board',$('#caption').textContent],
-  ['zoom','透视模式 · 每个模块同时显示时域波形和相对频谱。'],
-  ['depth','双通道示波器 · 最高 100 Mpts，支持双边沿触发、数字荧光和自动测量。'],
-  ['rf','频谱仪 · 调整 RBW、VBW，用峰值标记定位载波和杂散。'],
-  ['bode','波特图仪 · 金色为增益，绿色为相位。移动游标读取频率和群延迟。']
+  ['op-amp-bandwidth',$('#caption').textContent],
+  ['filter-sheet','滤波器的 P1、P2 对应外层输入和输出。可用 Better 重新设计，也可手工修改电路。'],
+  ['peak-scope','双通道示波器。可调时基、垂直档位、触发和测量平均窗口。'],
+  ['spectrum','频谱仪。可设置起止频率、RBW、VBW，用峰值标记定位谱线。'],
+  ['op-amp-bode','金色为增益，绿色为相位。图上方显示 −3 dB 带宽。']
 ];
 const tabs=[...document.querySelectorAll('.tabs button')],shot=$('#shot img'),viewer=$('#viewer'),big=$('#viewer img');
 tabs.forEach((tab,i)=>tab.onclick=()=>{
